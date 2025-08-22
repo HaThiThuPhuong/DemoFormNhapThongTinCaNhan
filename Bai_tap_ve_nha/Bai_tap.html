@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form Nhập Thông Tin Cá Nhân</title>
+    <style>
+        body {
+            background-color: rgb(236, 163, 177);
+            font-family: Arial, sans-serif;
+        }
+        h1 {
+            text-align: center;
+            font-weight: bold;
+        }
+        form {
+            width: 80%;
+            margin: 0 auto;
+            padding: 20px;
+            border: 2px solid black;
+            background-color: rgb(247, 209, 209);
+        }
+        fieldset {
+            margin-bottom: 15px;
+            padding: 10px;
+            border: 2px solid black;
+        }
+        legend {
+            font-weight: bold;
+            text-align: center;
+            padding: 0 10px;
+        }
+        label {
+            font-weight: bold;
+            display: block;
+            margin: 5px 0;
+        }
+        input[type="text"],
+        input[type="password"],
+        input[type="number"],
+        input[type="file"],
+        input[type="date"],
+        input[type="tel"],
+        textarea,
+        select {
+            width: 100%;
+            padding: 5px;
+            margin: 5px 0 10px 0;
+            box-sizing: border-box;
+        }
+        input[type="submit"],
+        input[type="reset"],
+        button {
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Form Nhập Thông Tin Cá Nhân</h1>
+    <form action="#" method="post" enctype="multipart/form-data">
+        <fieldset>
+            <legend>Thông Tin Đăng Nhập</legend>
+            <label for="username">Tên đăng nhập:</label>
+            <input type="text" id="username" name="username" required>
+
+            <label for="password">Mật khẩu:</label>
+            <input type="password" id="password" name="password" required>
+        </fieldset>
+
+        <fieldset>
+            <legend>Thông Tin Cá Nhân</legend>
+            <label for="fullname">Họ và tên:</label>
+            <input type="text" id="fullname" name="fullname" required>
+
+            <label for="birthdate">Ngày sinh:</label>
+            <input type="date" id="birthdate" name="birthdate" required>
+
+            <label for="address">Địa chỉ:</label>
+            <input type="text" id="address" name="address" required>
+
+            <label for="phone">Số điện thoại:</label>
+            <input type="tel" id="phone" name="phone" required>
+
+            <label for="class">Lớp học:</label>
+            <input type="text" id="class" name="class" required>
+
+            <label for="gpa">Điểm trung bình:</label>
+            <input type="number" id="gpa" name="gpa" step="0.01" min="0" max="10" required>
+
+            <label for="conduct">Hạnh kiểm:</label>
+            <select id="conduct" name="conduct" required>
+                <option value="">Chọn hạnh kiểm</option>
+                <option value="yeu">Yếu</option>
+                <option value="trungbinh">Trung bình</option>
+                <option value="kha">Khá</option>
+                <option value="gioi">Giỏi</option>
+            </select>
+        </fieldset>
+
+        <fieldset>
+            <legend>Chuyên Ngành</legend>
+            <input type="radio" id="it" name="major" value="cntt" required>
+            <label for="it">CNTT</label>
+            <input type="radio" id="marketing" name="major" value="mkt">
+            <label for="marketing">MKT</label>
+        </fieldset>
+
+        <fieldset>
+            <legend>Hồ Sơ Cá Nhân</legend>
+            <label for="diploma">Bằng cấp 3:</label>
+            <input type="file" id="diploma" name="diploma" accept=".pdf, .jpg, .png" required>
+            <label>Nhập tên trường cấp 3:</label>
+            <input type="text" name="school_name" required><br>
+
+            <label for="transcript">Học bạ:</label>
+            <input type="file" id="transcript" name="transcript" accept=".pdf, .jpg, .png" required>
+            <label>Nhập tên lớp:</label>
+            <input type="text" name="class_name" required><br>
+
+            <label for="id_card">Chứng minh nhân dân:</label>
+            <input type="file" id="id_card" name="id_card" accept="image/*" required>
+            <label>Nhập số chứng minh nhân dân:</label>
+            <input type="text" id="id_number" name="id_number" required>
+
+            <label for="passport">Hộ chiếu:</label>
+            <input type="file" id="passport" name="passport" accept=".pdf, .jpg, .png">
+            <label>Nhập số hộ chiếu:</label>
+            <input type="text" id="passport_number" name="passport_number">
+        </fieldset>
+
+        <fieldset>
+            <legend>Ảnh Cá Nhân</legend>
+            <label for="photo">Ảnh cá nhân:</label>
+            <input type="file" id="photo" name="photo" accept="image/*">
+        </fieldset>
+
+        <fieldset>
+            <legend>Giới Tính</legend>
+            <input type="radio" id="male" name="gender" value="male" required>
+            <label for="male">Nam</label>
+            <input type="radio" id="female" name="gender" value="female">
+            <label for="female">Nữ</label>
+            <input type="radio" id="other" name="gender" value="other">
+            <label for="other">Khác</label>
+        </fieldset>
+
+        <fieldset>
+            <legend>Tiểu Sử Gia Đình & Sở Thích</legend>
+            <label for="family_history">Tiểu sử gia đình:</label>
+            <textarea id="family_history" name="family_history" rows="4" cols="50"></textarea>
+
+            <label for="hobbies">Sở thích:</label>
+            <textarea id="hobbies" name="hobbies" rows="4" cols="50"></textarea>
+        </fieldset>
+
+        <fieldset style="text-align: center;">
+            <input type="submit" value="Gửi">
+            <input type="reset" value="Đặt lại">
+            <button type="button" onclick="alert('Bạn đã nhấn nút Thoát!')">Thoát</button>
+        </fieldset>
+    </form>
+</body>
+</html>

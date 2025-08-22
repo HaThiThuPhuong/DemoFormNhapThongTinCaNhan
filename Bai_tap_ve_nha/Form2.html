@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form Basic Elements</title>
+    <style>
+    input, select, textarea {
+        width: calc(100% - 20px);
+        padding: 8px;
+        margin: 5px 0 10px;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+        display: block;
+    }
+
+    .form-buttons {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 15px;
+    }
+
+    .form-buttons button {
+        padding: 10px;
+        width: 30%;
+        border: none;
+        border-radius: 4px;
+        color: white;
+        cursor: pointer;
+    }
+
+    .btn-cancel {
+        background-color: #7836f4;
+    }
+
+    .btn-reset {
+        background-color: #3c11a1;
+    }
+
+    .btn-submit {
+        background-color: #21f39c;
+    }
+
+    .switch-group {
+        display: flex;
+        align-items: center;
+        margin-bottom: 10px;
+    }
+
+    .switch-group label {
+        margin-left: 10px;
+        font-size: 14px;
+    }
+
+    .switch {
+        position: relative;
+        display: inline-block;
+        width: 40px; 
+        height: 20px; 
+    }
+
+    .switch input {
+        opacity: 0;
+        width: 0;
+        height: 0;
+    }
+
+    .slider {
+        position: absolute;
+        cursor: pointer;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background-color: #ccc;
+        transition: 0.4s;
+        border-radius: 34px;
+    }
+
+    .slider:before {
+        position: absolute;
+        content: "";
+        height: 18px;
+        width: 18px;
+        left: 1px;
+        bottom: 1px;
+        background-color: white;
+        transition: 0.4s;
+        border-radius: 50%;
+    }
+
+    input:checked + .slider {
+        background-color: #2196F3;
+    }
+
+    input:checked + .slider:before {
+        transform: translateX(20px);
+    }
+
+    input:disabled + .slider {
+        background-color: #e9e9e9;
+        cursor: not-allowed;
+    }
+
+    input:disabled:checked + .slider:before {
+        background-color: #b3d9ff;
+    }
+
+    .checkbox-group, .radio-group {
+        display: flex;
+        align-items: center;
+        margin-bottom: 10px; 
+    }
+
+    .checkbox-group input, .radio-group input {
+        margin-right: 5px; 
+    }
+
+    .tag-input {
+        display: flex;
+        flex-wrap: wrap;
+        margin: 5px 0;
+    }
+
+    .tag-input span {
+        padding: 5px 10px;
+        margin: 5px;
+        border-radius: 15px;
+        color: white; 
+        font-size: 14px;
+    }
+
+    .tag-social {
+        background-color: #4caf50; 
+    }
+
+    .tag-adverts {
+        background-color: #2196f3; 
+    }
+
+    .tag-sales {
+        background-color: #f44336; 
+    }
+    /* CSS chỉ áp dụng cho phần bên dưới */
+.checkbox-group-below input[type="checkbox"]:checked {
+    accent-color: #33ff70; /* Màu cho ô tích checkbox khi được chọn */
+}
+
+.checkbox-group-below input[type="checkbox"]:disabled:checked {
+    accent-color: #cccccc; /* Màu cho ô tích checkbox khi đã bị vô hiệu hóa */
+}
+
+.radio-group-below input[type="radio"]:checked {
+    accent-color: #5cff33; /* Màu cho ô tích radio khi được chọn */
+}
+
+.radio-group-below input[type="radio"]:disabled:checked {
+    accent-color: #cccccc; /* Màu cho ô tích radio khi đã bị vô hiệu hóa */
+}
+
+
+    </style>
+</head>
+<body>
+
+    <form>
+        <div class="form-container">
+            <div class="form-header">
+                <h3>Form Basic Elements</h3>
+                <small>các phần tử form khác nhau</small>
+            </div>
+
+            <label for="defaultInput">Default Input</label>
+            <input type="text" id="defaultInput" placeholder="Default Input"><br>
+
+            <label for="disabledInput">Disabled Input</label>
+            <input type="text" id="disabledInput" placeholder="Disabled Input" disabled><br>
+
+            <label for="readonlyInput">Read-Only Input</label>
+            <input type="text" id="readonlyInput" value="Read-Only Input" disabled><br>
+
+            <label for="dob">Date of Birth *</label>
+            <textarea id="dob" rows="3" placeholder="rows=3"></textarea><br>
+
+            <label for="password">Password</label>
+            <input type="password" id="password" placeholder="*********"><br>
+
+            <label for="autocomplete">AutoComplete</label>
+            <input type="text" id="autocomplete" autocomplete="on" placeholder=""><br>
+
+            <label for="select">Select</label>
+            <select id="select">
+                <option>Choose option</option>
+                <option>Option 1</option>
+                <option>Option 2</option>
+            </select><br>
+
+            <label for="selectCustom">Select Custom</label>
+            <select id="selectCustom">
+                <option>Option 1</option>
+                <option>Option 2</option>
+                <option>Option 3</option>
+            </select><br>
+
+            <label for="selectGrouped">Select Grouped</label>
+            <select id="selectGrouped" multiple>
+                <option>Alaska</option>
+                <option>Option 1</option>
+                <option>Option 2</option>
+            </select><br>
+
+            <label for="selectMultiple">Select Multiple</label>
+            <select id="selectMultiple" multiple>
+                <option>Choose option</option>
+                <option>Option one</option>
+                <option>Option two</option>
+                <option>Option three</option>
+            </select><br>
+
+            <label>Input Tags</label>
+            <div class="tag-input">
+                <span class="tag-social">social</span>
+                <span class="tag-adverts">adverts</span>
+                <span class="tag-sales">sales</span>
+                <input type="text" placeholder="add a tag">
+            </div>
+            <form>
+                <div class="form-container">
+                    <label>Checkboxes and radios</label><br>
+                    <small>Normal Bootstrap elements</small><br>
+            
+                    <!-- Checkboxes -->
+                    <div>
+                        <input type="checkbox" id="checkbox1" checked>
+                        <label for="checkbox1">Option one. select more than one options</label><br>
+            
+                        <input type="checkbox" id="checkbox2">
+                        <label for="checkbox2">Option two. select more than one options</label><br>
+                    </div>
+            
+                    <!-- Radio buttons -->
+                    <div>
+                        <input type="radio" name="radioGroup" id="radio1" checked>
+                        <label for="radio1">Option one. only select one option</label><br>
+            
+                        <input type="radio" name="radioGroup" id="radio2">
+                        <label for="radio2">Option two. only select one option</label><br>
+                    </div>
+                </div>
+            </form>
+            
+            
+            <form>
+                <div class="form-container">
+                    <label>Checkboxes and radios</label><br>
+                    <small>Normal Bootstrap elements</small><br>
+            
+                    <!-- Checkboxes bên dưới -->
+<div class="checkbox-group-below">
+    <input type="checkbox" id="checkbox1" checked>
+    <label for="checkbox1">Checked</label><br>
+
+    <input type="checkbox" id="checkbox2">
+    <label for="checkbox2">Unchecked</label><br>
+
+    <input type="checkbox" id="checkbox3" disabled>
+    <label for="checkbox3">Disabled</label><br>
+
+    <input type="checkbox" id="checkbox4" disabled checked>
+    <label for="checkbox4">Disabled & Checked</label><br>
+</div>
+
+<!-- Radio buttons bên dưới -->
+<div class="radio-group-below">
+    <input type="radio" name="radioGroupBelow" id="radio1" checked>
+    <label for="radio1">Checked</label><br>
+
+    <input type="radio" name="radioGroupBelow" id="radio2">
+    <label for="radio2">Unchecked</label><br>
+
+    <input type="radio" name="radioGroupBelow" id="radio3" disabled>
+    <label for="radio3">Disabled</label><br>
+
+    <input type="radio" name="radioGroupBelow" id="radio4" disabled checked>
+    <label for="radio4">Disabled & Checked</label><br>
+</div>
+
+            
+<!-- Switch Elements -->
+<label>Switch</label><br>
+
+<div class="switch-group">
+    <label class="switch">
+        <input type="checkbox" id="switch1" checked>
+        <span class="slider round"></span>
+    </label>
+    <label for="switch1">Checked</label>
+</div>
+
+<div class="switch-group">
+    <label class="switch">
+        <input type="checkbox" id="switch2">
+        <span class="slider round"></span>
+    </label>
+    <label for="switch2">Unchecked</label>
+</div>
+
+<div class="switch-group">
+    <label class="switch">
+        <input type="checkbox" id="switch3" disabled>
+        <span class="slider round"></span>
+    </label>
+    <label for="switch3">Disabled</label>
+</div>
+
+<div class="switch-group">
+    <label class="switch">
+        <input type="checkbox" id="switch4" disabled checked>
+        <span class="slider round"></span>
+    </label>
+    <label for="switch4">Disabled Checked</label>
+</div>
+
+            <div class="form-buttons">
+                <button class="btn-cancel" type="button">Cancel</button>
+                <button class="btn-reset" type="reset">Reset</button>
+                <button class="btn-submit" type="submit">Submit</button>
+            </div>
+        </div>
+    </form>
+
+</body>
+</html>
